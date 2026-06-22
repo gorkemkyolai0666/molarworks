@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Laboratory {
+  id        String   @id @default(uuid())
+  name      String
+  address   String   @default("")
+  city      String   @default("")
+  phone     String   @default("")
+  email     String   @default("")
+  taxId     String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+  dentists  Dentist[]
+  orders    Order[]
+  materials Material[]
+  invoices  Invoice[]
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  role         UserRole @default(technician)
+  specialty    String   @default("")
+  laboratoryId String
+  laboratory   Laboratory @relation(fields: [laboratoryId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum UserRole {
+  admin
+  lab_manager
+  technician
+  accountant
+}
+
+model Dentist {
+  id           String   @id @default(uuid())
+  fullName     String
+  clinicName   String   @default("")
+  phone        String   @default("")
+  email        String   @default("")
+  address      String   @default("")
+  city         String   @default("")
+  taxId        String   @default("")
+  notes        String   @default("")
+  laboratoryId String
+  laboratory   Laboratory @relation(fields: [laboratoryId], references: [id])
+  orders       Order[]
+  invoices     Invoice[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum ProstheticType {
+  crown
+  bridge
+  denture
+  implant
+  veneer
+  inlay_onlay
+  night_guard
+}
+
+enum OrderStatus {
+  received
+  modeling
+  casting
+  porcelain
+  polishing
+  quality_check
+  ready
+  delivered
+  cancelled
+}
+
+enum ToothShade {
+  A1
+  A2
+  A3
+  A3_5
+  B1
+  B2
+  B3
+  C1
+  C2
+  D2
+  D3
+  BL1
+  BL2
+}
+
+model Order {
+  id             String         @id @default(uuid())
+  orderNumber    String
+  prostheticType ProstheticType
+  toothNumbers   String         @default("")
+  shade          ToothShade     @default(A2)
+  status         OrderStatus    @default(received)
+  priority       OrderPriority  @default(normal)
+  notes          String         @default("")
+  patientName    String         @default("")
+  dueDate        DateTime?
+  price          Float          @default(0)
+  dentistId      String
+  dentist        Dentist        @relation(fields: [dentistId], references: [id])
+  laboratoryId   String
+  laboratory     Laboratory     @relation(fields: [laboratoryId], references: [id])
+  stages         ProductionStage[]
+  materialUsages MaterialUsage[]
+  invoiceItems   InvoiceItem[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@unique([laboratoryId, orderNumber])
+}
+
+enum OrderPriority {
+  urgent
+  high
+  normal
+  low
+}
+
+model ProductionStage {
+  id          String      @id @default(uuid())
+  stageName   String
+  status      StageStatus @default(pending)
+  startedAt   DateTime?
+  completedAt DateTime?
+  technicianName String   @default("")
+  notes       String      @default("")
+  orderId     String
+  order       Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+enum StageStatus {
+  pending
+  in_progress
+  completed
+  skipped
+}
+
+enum MaterialCategory {
+  ceramic
+  metal_alloy
+  acrylic
+  composite
+  impression
+  wax
+  investment
+  abrasive
+  adhesive
+  other
+}
+
+model Material {
+  id           String           @id @default(uuid())
+  name         String
+  category     MaterialCategory @default(ceramic)
+  unit         String           @default("gram")
+  currentStock Float            @default(0)
+  minStock     Float            @default(0)
+  unitPrice    Float            @default(0)
+  supplier     String           @default("")
+  lotNumber    String           @default("")
+  expiresAt    DateTime?
+  laboratoryId String
+  laboratory   Laboratory       @relation(fields: [laboratoryId], references: [id])
+  usages       MaterialUsage[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model MaterialUsage {
+  id         String   @id @default(uuid())
+  quantity   Float
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  materialId String
+  material   Material @relation(fields: [materialId], references: [id])
+  createdAt  DateTime @default(now())
+}
+
+enum InvoiceStatus {
+  draft
+  sent
+  paid
+  overdue
+  cancelled
+}
+
+model Invoice {
+  id           String        @id @default(uuid())
+  invoiceNumber String
+  status       InvoiceStatus @default(draft)
+  issueDate    DateTime      @default(now())
+  dueDate      DateTime?
+  subtotal     Float         @default(0)
+  taxRate      Float         @default(20)
+  taxAmount    Float         @default(0)
+  total        Float         @default(0)
+  notes        String        @default("")
+  dentistId    String
+  dentist      Dentist       @relation(fields: [dentistId], references: [id])
+  laboratoryId String
+  laboratory   Laboratory    @relation(fields: [laboratoryId], references: [id])
+  items        InvoiceItem[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([laboratoryId, invoiceNumber])
+}
+
+model InvoiceItem {
+  id          String  @id @default(uuid())
+  description String
+  quantity    Int     @default(1)
+  unitPrice   Float   @default(0)
+  total       Float   @default(0)
+  invoiceId   String
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  orderId     String?
+  order       Order?  @relation(fields: [orderId], references: [id])
+}

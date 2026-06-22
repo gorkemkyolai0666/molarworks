@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --steel: #1E40AF;
+  --steel-light: #3B82F6;
+  --steel-dark: #1E3A8A;
+  --steel-50: #EFF6FF;
+  --gold: #D97706;
+  --gold-light: #F59E0B;
+  --teal: #0F766E;
+  --teal-light: #14B8A6;
+
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-nav: #0F172A;
+  --text-primary: #0F172A;
+  --text-muted: #64748B;
+  --text-nav: #F1F5F9;
+  --border-color: #E2E8F0;
+  --accent: var(--gold);
+  --danger: #DC2626;
+  --success: #059669;
+
+  --background: 210 40% 98%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+  --radius: 0.625rem;
+}
+
+.dark {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-nav: #020617;
+  --text-primary: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-nav: #F1F5F9;
+  --border-color: #334155;
+  --accent: var(--gold-light);
+
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 48%;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stat-card {
+  @apply rounded-xl p-5 shadow-sm transition-all hover:shadow-md;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.stat-card:hover {
+  border-color: var(--steel-light);
+}
+
+.glass-card {
+  @apply rounded-xl shadow-lg backdrop-blur-xl;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-color);
+}
+
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #0F172A 0%, #1E40AF 60%, rgba(217, 119, 6, 0.3) 100%);
+}
+
+.precision-pattern {
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(30, 64, 175, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.08) 0%, transparent 50%);
+}
+
+.badge-success {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  background: rgba(5, 150, 105, 0.12);
+  color: var(--success);
+}
+
+.badge-warning {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  background: rgba(217, 119, 6, 0.15);
+  color: #92400E;
+}
+
+.badge-danger {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger);
+}
+
+.badge-info {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  background: rgba(30, 64, 175, 0.1);
+  color: var(--steel);
+}
+
+.dark .badge-warning {
+  color: var(--gold-light);
+}
+
+.btn-primary {
+  @apply px-5 py-2.5 rounded-lg font-semibold transition-all shadow-sm text-sm;
+  background: var(--steel);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--steel-light);
+  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.3);
+}
+
+.btn-secondary {
+  @apply px-5 py-2.5 rounded-lg font-semibold transition-all text-sm;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--steel-50);
+  border-color: var(--steel-light);
+}
+
+.input-field {
+  @apply w-full px-3.5 py-2.5 rounded-lg text-sm outline-none transition-all;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.input-field:focus {
+  border-color: var(--steel);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+}
+
+.card {
+  @apply rounded-xl p-6 shadow-sm;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.table-header {
+  @apply text-xs font-semibold uppercase tracking-wider;
+  color: var(--text-muted);
+}
+
+.table-row {
+  @apply transition-colors;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table-row:hover {
+  background: var(--steel-50);
+}
+
+.dark .table-row:hover {
+  background: rgba(30, 41, 59, 0.5);
+}

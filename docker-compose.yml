@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: molarworks
+      POSTGRES_PASSWORD: molarworks123
+      POSTGRES_DB: molarworks
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    ports:
+      - '4544:4544'
+    environment:
+      DATABASE_URL: postgresql://molarworks:molarworks123@postgres:5432/molarworks?schema=public
+      JWT_SECRET: molarworks-dev-secret
+      FRONTEND_URL: http://localhost:3544
+      PORT: 4544
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '3544:3544'
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4544/api
+
+volumes:
+  pgdata:
